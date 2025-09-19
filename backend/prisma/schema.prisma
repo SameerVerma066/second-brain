@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id    String      @id @default(uuid())
+  email   String    @unique
+  password  String  
+  content    Content[]
+  Link  Share[]
+}
+
+model Content{
+  id  String  @id @default(uuid())
+  userId  String
+  name String
+  title   String
+  link    String
+  type      String
+  createdAt  DateTime  @default(now())
+  tags  Tags[]
+  user    User   @relation(fields: [userId], references: [id])
+}
+
+
+
+model Share{
+  id  String @unique  @id @default(uuid())
+  hash  String @unique
+  userId    String  @unique
+  user    User    @relation(fields: [userId], references: [id])
+}
+
+model Tags{
+  id    String   @id @default(uuid())
+  title   String  @unique
+  contents    Content[]
+}
